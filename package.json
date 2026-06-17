@@ -4,10 +4,14 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "dev": "nodemon --exec ts-node src/index.ts",
+    "dev": "nodemon --exec ts-node-transpile-only src/index.ts",
     "build": "tsc",
     "start": "node dist/index.js",
-    "test": "jest"
+    "test": "jest",
+    "migration:create": "typeorm migration:create",
+    "migration:run": "typeorm migration:run -d src/config/database.ts",
+    "migration:revert": "typeorm migration:revert -d src/config/database.ts",
+    "migration:show": "typeorm migration:show -d src/config/database.ts"
   },
   "keywords": [],
   "author": "",
